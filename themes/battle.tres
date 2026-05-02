@@ -1,0 +1,110 @@
+[gd_resource type="Theme" format=3 uid="uid://elrot7e22mi5"]
+
+[ext_resource type="Texture2D" uid="uid://blv6vtq0bm483" path="res://UI/panel.png" id="1_divg6"]
+[ext_resource type="FontFile" uid="uid://dius71tj7x3u0" path="res://fonts/tex-gyre-termes.regular.otf" id="1_tl7yx"]
+[ext_resource type="Texture2D" uid="uid://dj62g4eojkqbp" path="res://UI/button.png" id="2_tl7yx"]
+[ext_resource type="Texture2D" uid="uid://cfhflri5c2v74" path="res://UI/frame.png" id="3_0wd8o"]
+[ext_resource type="Texture2D" uid="uid://ca40h2lygdqk5" path="res://UI/border.png" id="4_0wd8o"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0wd8o"]
+load_path = "res://.godot/imported/button.png-35bb987518cc2f96cb6b0cd90a374dd1.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o2go7"]
+texture = SubResource("CompressedTexture2D_0wd8o")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(128, 0, 32, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sts2v"]
+texture = ExtResource("2_tl7yx")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(96, 0, 32, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b40kd"]
+texture = ExtResource("2_tl7yx")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(32, 0, 32, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lt1hp"]
+texture = ExtResource("2_tl7yx")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(0, 0, 32, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yyj5u"]
+texture = ExtResource("2_tl7yx")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(64, 0, 32, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n26ei"]
+texture = ExtResource("3_0wd8o")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+region_rect = Rect2(0, 0, 64, 64)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ryw2d"]
+texture = ExtResource("4_0wd8o")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+region_rect = Rect2(0, 0, 32, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xfx0l"]
+texture = ExtResource("1_divg6")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tl7yx"]
+load_path = "res://.godot/imported/button.png-35bb987518cc2f96cb6b0cd90a374dd1.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0wd8o"]
+texture = SubResource("CompressedTexture2D_tl7yx")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(64, 0, 32, 32)
+
+[resource]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_focus_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0.70935374, 0.70935374, 0.70935374, 1)
+Button/font_sizes/font_size = 33
+Button/fonts/font = ExtResource("1_tl7yx")
+Button/styles/disabled = SubResource("StyleBoxTexture_o2go7")
+Button/styles/focus = SubResource("StyleBoxTexture_sts2v")
+Button/styles/hover = SubResource("StyleBoxTexture_b40kd")
+Button/styles/normal = SubResource("StyleBoxTexture_lt1hp")
+Button/styles/pressed = SubResource("StyleBoxTexture_yyj5u")
+Label/colors/font_color = Color(0, 0, 0, 1)
+Panel/styles/panel = SubResource("StyleBoxTexture_n26ei")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_ryw2d")
+PanelFrame/base_type = &"Panel"
+PanelFrame/styles/panel = SubResource("StyleBoxTexture_xfx0l")
+RichTextLabel/colors/default_color = Color(0, 0, 0, 1)
+RichTextLabel/colors/font_outline_color = Color(1, 1, 1, 1)
+TabBar/colors/font_unselected_color = Color(0, 0, 0, 1)
+TabBar/constants/tab_separation = 2
+TabBar/styles/button_pressed = SubResource("StyleBoxTexture_0wd8o")
+TabBar/styles/tab_selected = SubResource("StyleBoxTexture_yyj5u")
+TabBar/styles/tab_unselected = SubResource("StyleBoxTexture_lt1hp")

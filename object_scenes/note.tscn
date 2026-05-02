@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://bppl2bnr261do"]
+
+[ext_resource type="Script" uid="uid://108k0fno6h1x" path="res://scripts/note.gd" id="1_l056m"]
+[ext_resource type="Texture2D" uid="uid://b6cigwxu3a6up" path="res://sprites/notes/quarter.png" id="2_s5gjf"]
+[ext_resource type="Texture2D" uid="uid://brl3tq8npbmwi" path="res://sprites/notes/half.png" id="3_5581o"]
+[ext_resource type="Texture2D" uid="uid://b03c7svnnqbpy" path="res://sprites/notes/whole.png" id="4_j1nm2"]
+[ext_resource type="Texture2D" uid="uid://cs70kr3ltio4r" path="res://sprites/notes/stalk.png" id="5_20ftr"]
+[ext_resource type="Texture2D" uid="uid://bub7t58y0jbch" path="res://sprites/notes/sharp.png" id="5_j1nm2"]
+[ext_resource type="Texture2D" uid="uid://dhe3qhk665bu0" path="res://sprites/notes/flat.png" id="6_20ftr"]
+[ext_resource type="Texture2D" uid="uid://0xlps7ruivfs" path="res://sprites/notes/flag.png" id="6_k5hbp"]
+[ext_resource type="Texture2D" uid="uid://bc02sow1hffk5" path="res://sprites/notes/natural.png" id="7_k5hbp"]
+[ext_resource type="Texture2D" uid="uid://8xiikn37w0e3" path="res://sprites/notes/dot.png" id="7_pjt6u"]
+
+[node name="Note" type="Control" unique_id=521140912]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 97.0
+offset_top = 157.0
+offset_right = 97.0
+offset_bottom = 157.0
+script = ExtResource("1_l056m")
+head_textures = Dictionary[int, Texture2D]({
+0: ExtResource("2_s5gjf"),
+1: ExtResource("3_5581o"),
+2: ExtResource("4_j1nm2")
+})
+accidental_textures = Dictionary[int, Texture2D]({
+0: null,
+1: ExtResource("5_j1nm2"),
+2: ExtResource("6_20ftr"),
+3: ExtResource("7_k5hbp")
+})
+
+[node name="head" type="TextureRect" parent="." unique_id=858214872]
+layout_mode = 1
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+texture = ExtResource("2_s5gjf")
+
+[node name="stalk" type="TextureRect" parent="." unique_id=13349204]
+layout_mode = 0
+offset_left = 12.0
+offset_top = -63.0
+offset_right = 17.0
+offset_bottom = 1.0
+pivot_offset = Vector2(2, 63)
+texture = ExtResource("5_20ftr")
+
+[node name="flag" type="TextureRect" parent="stalk" unique_id=1224724386]
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_right = 19.0
+offset_bottom = 52.0
+texture = ExtResource("6_k5hbp")
+
+[node name="flag2" type="TextureRect" parent="stalk" unique_id=1035693416]
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 14.0
+offset_right = 20.0
+offset_bottom = 66.0
+texture = ExtResource("6_k5hbp")
+
+[node name="dot" type="TextureRect" parent="." unique_id=52619634]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 4.0
+offset_right = 25.0
+offset_bottom = 11.0
+texture = ExtResource("7_pjt6u")
+
+[node name="accidental" type="TextureRect" parent="." unique_id=467894972]
+layout_mode = 0
+offset_left = -41.0
+offset_top = -27.0
+offset_right = -21.0
+offset_bottom = 18.0
+texture = ExtResource("5_j1nm2")

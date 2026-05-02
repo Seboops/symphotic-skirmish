@@ -1,0 +1,269 @@
+[gd_scene format=3 uid="uid://me5p12h7c72f"]
+
+[ext_resource type="Theme" uid="uid://elrot7e22mi5" path="res://themes/battle.tres" id="1_pwo3x"]
+[ext_resource type="Script" uid="uid://badiwg3hcqfm2" path="res://scripts/battle_panel.gd" id="2_46jaf"]
+[ext_resource type="PackedScene" uid="uid://cnt83e5wit46p" path="res://object_scenes/staff_line.tscn" id="2_vnfo7"]
+[ext_resource type="PackedScene" uid="uid://knm8pxlaf25g" path="res://object_scenes/chord.tscn" id="3_oqto3"]
+[ext_resource type="Script" uid="uid://dw33mksvqewop" path="res://scripts/chord.gd" id="3_utlya"]
+[ext_resource type="Script" uid="uid://hy88ftobjt8l" path="res://scripts/battle_music_player.gd" id="4_utlya"]
+[ext_resource type="AudioStream" uid="uid://bkygx1n7uxgow" path="res://sounds/samples/piano.wav" id="5_4x1pu"]
+
+[sub_resource type="Resource" id="Resource_o7la7"]
+script = ExtResource("3_utlya")
+key = 2
+length = 1
+metadata/_custom_type_script = "uid://dw33mksvqewop"
+
+[node name="Node2D" type="Node2D" unique_id=335495613]
+
+[node name="Battle UI" type="CanvasLayer" parent="." unique_id=1232910915]
+
+[node name="Battle UI" type="Control" parent="Battle UI" unique_id=1412826157]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_pwo3x")
+
+[node name="Frame" type="Panel" parent="Battle UI/Battle UI" unique_id=1145406128]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="battle_panel" type="Panel" parent="Battle UI/Battle UI" unique_id=1487871216]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_pwo3x")
+theme_type_variation = &"PanelFrame"
+script = ExtResource("2_46jaf")
+
+[node name="Panel" type="Panel" parent="Battle UI/Battle UI/battle_panel" unique_id=1871746481]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -465.0
+offset_top = 35.0
+offset_right = -20.0
+offset_bottom = -82.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_type_variation = &"PanelFrame"
+
+[node name="TabBar" type="TabBar" parent="Battle UI/Battle UI/battle_panel/Panel" unique_id=1942629619]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = 53.0
+grow_horizontal = 2
+current_tab = 0
+tab_count = 5
+tab_0/title = "Major"
+tab_1/title = "Minor"
+tab_2/title = "Diminished"
+tab_3/title = "Augmented"
+tab_4/title = "Sus"
+
+[node name="Add Notes" type="Control" parent="Battle UI/Battle UI/battle_panel/Panel" unique_id=703884863]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Battle UI/Battle UI/battle_panel/Panel/Add Notes" unique_id=1409057209]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 56.0
+offset_right = 137.0
+offset_bottom = 79.0
+text = "Add Notes:"
+
+[node name="6" type="Button" parent="Battle UI/Battle UI/battle_panel/Panel/Add Notes" unique_id=914725510]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 80.0
+offset_right = 74.0
+offset_bottom = 141.0
+text = "6"
+
+[node name="7" type="Button" parent="Battle UI/Battle UI/battle_panel/Panel/Add Notes" unique_id=782750251]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 141.0
+text = "7"
+
+[node name="Major 7" type="Button" parent="Battle UI/Battle UI/battle_panel/Panel/Add Notes" unique_id=2094292087]
+layout_mode = 0
+offset_left = 78.5
+offset_top = 142.0
+offset_right = 111.5
+offset_bottom = 175.0
+theme_override_font_sizes/font_size = 12
+text = "M7"
+
+[node name="flat 9" type="Button" parent="Battle UI/Battle UI/battle_panel/Panel/Add Notes" unique_id=168491869]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 142.0
+offset_right = 148.0
+offset_bottom = 175.0
+theme_override_font_sizes/font_size = 12
+text = "M9"
+
+[node name="9" type="Button" parent="Battle UI/Battle UI/battle_panel/Panel/Add Notes" unique_id=760461198]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 80.0
+offset_right = 148.0
+offset_bottom = 141.0
+text = "9
+"
+
+[node name="Add" type="Button" parent="Battle UI/Battle UI/battle_panel/Panel" unique_id=2025817488]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 281.0
+offset_right = 129.0
+offset_bottom = 342.0
+disabled = true
+text = "Add"
+
+[node name="PanelContainer" type="PanelContainer" parent="Battle UI/Battle UI/battle_panel/Panel" unique_id=966192822]
+layout_mode = 0
+offset_right = 6.0
+offset_bottom = 6.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Battle UI/Battle UI/battle_panel/Panel/PanelContainer" unique_id=1051694646]
+layout_mode = 2
+text = "Adds extra damage when used as the final chord."
+
+[node name="Preview" type="PanelContainer" parent="Battle UI/Battle UI/battle_panel/Panel" unique_id=979279829]
+layout_mode = 0
+offset_left = 268.0
+offset_top = 88.0
+offset_right = 422.0
+offset_bottom = 228.0
+
+[node name="Chord" parent="Battle UI/Battle UI/battle_panel/Panel/Preview" unique_id=712423593 instance=ExtResource("3_oqto3")]
+layout_mode = 2
+
+[node name="MusicPlayer" type="PanelContainer" parent="Battle UI/Battle UI/battle_panel" unique_id=2120003404]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 31.0
+offset_top = 27.0
+offset_right = -479.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_utlya")
+sample = ExtResource("5_4x1pu")
+chord_display_object = ExtResource("3_oqto3")
+chords = Array[ExtResource("3_utlya")]([SubResource("Resource_o7la7")])
+
+[node name="AudioStreamPlayerContainer" type="Node" parent="Battle UI/Battle UI/battle_panel/MusicPlayer" unique_id=1784877083]
+
+[node name="Timer" type="Timer" parent="Battle UI/Battle UI/battle_panel/MusicPlayer" unique_id=1510251750]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Battle UI/Battle UI/battle_panel/MusicPlayer" unique_id=133368187]
+modulate = Color(1, 1, 1, 0.8235294)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="StaffLine" parent="Battle UI/Battle UI/battle_panel/MusicPlayer/VBoxContainer" unique_id=229085 instance=ExtResource("2_vnfo7")]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="StaffLine2" parent="Battle UI/Battle UI/battle_panel/MusicPlayer/VBoxContainer" unique_id=564880848 instance=ExtResource("2_vnfo7")]
+layout_mode = 2
+
+[node name="StaffLine3" parent="Battle UI/Battle UI/battle_panel/MusicPlayer/VBoxContainer" unique_id=544792225 instance=ExtResource("2_vnfo7")]
+layout_mode = 2
+
+[node name="StaffLine4" parent="Battle UI/Battle UI/battle_panel/MusicPlayer/VBoxContainer" unique_id=1151777840 instance=ExtResource("2_vnfo7")]
+layout_mode = 2
+
+[node name="StaffLine5" parent="Battle UI/Battle UI/battle_panel/MusicPlayer/VBoxContainer" unique_id=627366609 instance=ExtResource("2_vnfo7")]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Battle UI/Battle UI/battle_panel/MusicPlayer" unique_id=595777829]
+layout_mode = 2
+theme_override_constants/separation = 128
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Battle UI/Battle UI/battle_panel" unique_id=2028906685]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -457.0
+offset_top = -67.0
+offset_right = -28.0
+offset_bottom = -15.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="I" type="Button" parent="Battle UI/Battle UI/battle_panel/HBoxContainer" unique_id=1731594512]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "I"
+
+[node name="II" type="Button" parent="Battle UI/Battle UI/battle_panel/HBoxContainer" unique_id=2143763157]
+modulate = Color(0, 0.59767693, 0.70749736, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ii"
+
+[node name="III" type="Button" parent="Battle UI/Battle UI/battle_panel/HBoxContainer" unique_id=1846376974]
+modulate = Color(1, 0.7529412, 0, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "iii"
+
+[node name="IV" type="Button" parent="Battle UI/Battle UI/battle_panel/HBoxContainer" unique_id=1351784475]
+modulate = Color(0.99955577, 0.5487658, 1.1551381e-06, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "IV"
+
+[node name="V" type="Button" parent="Battle UI/Battle UI/battle_panel/HBoxContainer" unique_id=1170609559]
+modulate = Color(0, 0.21176471, 1, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "V"
+
+[node name="VI" type="Button" parent="Battle UI/Battle UI/battle_panel/HBoxContainer" unique_id=1523877669]
+modulate = Color(0.2558572, 0.8816805, 0, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "vi"
+
+[node name="VII" type="Button" parent="Battle UI/Battle UI/battle_panel/HBoxContainer" unique_id=722427965]
+modulate = Color(0.79775906, 0.0008688563, 0.8585185, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "viiº
+"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=719716970]
+
+[connection signal="timeout" from="Battle UI/Battle UI/battle_panel/MusicPlayer/Timer" to="Battle UI/Battle UI/battle_panel/MusicPlayer" method="_on_timer_timeout"]
