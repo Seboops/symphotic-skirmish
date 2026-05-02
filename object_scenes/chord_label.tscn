@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://0la3qwi25ens"]
+
+[ext_resource type="Script" uid="uid://da7pt1lc1bcc2" path="res://scripts/chord_label.gd" id="1_sejx2"]
+[ext_resource type="Script" uid="uid://dw33mksvqewop" path="res://scripts/chord.gd" id="2_6875m"]
+
+[sub_resource type="Resource" id="Resource_yw54o"]
+script = ExtResource("2_6875m")
+nashville_number = 5
+metadata/_custom_type_script = "uid://dw33mksvqewop"
+
+[node name="I" type="Label" unique_id=1868135732]
+theme_type_variation = &"FancyLabel"
+text = "I"
+script = ExtResource("1_sejx2")
+chord_data = SubResource("Resource_yw54o")
+
+[node name="SmallLabel" type="Label" parent="." unique_id=2006962580]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 4.0
+offset_right = 44.0
+offset_bottom = 33.0
+theme_type_variation = &"FancyLabel"
+theme_override_font_sizes/font_size = 24

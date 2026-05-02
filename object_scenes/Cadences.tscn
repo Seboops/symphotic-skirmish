@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bclqnydxhsh0f"]
+
+[ext_resource type="Script" uid="uid://c1nhfv1p3cc42" path="res://scripts/cadences.gd" id="1_0qgma"]
+[ext_resource type="Script" uid="uid://de2qd5etawdwy" path="res://scripts/cadence.gd" id="2_j86uu"]
+[ext_resource type="Script" uid="uid://dw33mksvqewop" path="res://scripts/chord.gd" id="3_qcjhu"]
+
+[sub_resource type="Resource" id="Resource_3e1ud"]
+script = ExtResource("3_qcjhu")
+nashville_number = 5
+metadata/_custom_type_script = "uid://dw33mksvqewop"
+
+[sub_resource type="Resource" id="Resource_5mjvg"]
+script = ExtResource("3_qcjhu")
+metadata/_custom_type_script = "uid://dw33mksvqewop"
+
+[sub_resource type="Resource" id="Resource_kmk5y"]
+script = ExtResource("2_j86uu")
+cadence_name = "Regal Cadence"
+chords = Array[ExtResource("3_qcjhu")]([SubResource("Resource_3e1ud"), SubResource("Resource_5mjvg")])
+description = "Does 1 point of damage. +2 damage if it ends the song."
+metadata/_custom_type_script = "uid://de2qd5etawdwy"
+
+[sub_resource type="Resource" id="Resource_j86uu"]
+script = ExtResource("3_qcjhu")
+nashville_number = 4
+metadata/_custom_type_script = "uid://dw33mksvqewop"
+
+[sub_resource type="Resource" id="Resource_qcjhu"]
+script = ExtResource("3_qcjhu")
+metadata/_custom_type_script = "uid://dw33mksvqewop"
+
+[sub_resource type="Resource" id="Resource_7b1or"]
+script = ExtResource("2_j86uu")
+cadence_name = "Half Cadence"
+chords = Array[ExtResource("3_qcjhu")]([SubResource("Resource_j86uu"), SubResource("Resource_qcjhu")])
+description = "Deals 2 damage. +1 Damage if it ends the song."
+metadata/_custom_type_script = "uid://de2qd5etawdwy"
+
+[sub_resource type="Resource" id="Resource_euh6d"]
+script = ExtResource("3_qcjhu")
+nashville_number = 4
+metadata/_custom_type_script = "uid://dw33mksvqewop"
+
+[sub_resource type="Resource" id="Resource_3f2te"]
+script = ExtResource("3_qcjhu")
+triad = 1
+nashville_number = 4
+metadata/_custom_type_script = "uid://dw33mksvqewop"
+
+[sub_resource type="Resource" id="Resource_ub42e"]
+script = ExtResource("2_j86uu")
+cadence_name = "Falling Four"
+chords = Array[ExtResource("3_qcjhu")]([SubResource("Resource_euh6d"), SubResource("Resource_3f2te")])
+description = "Inflicts 1 sadness point."
+metadata/_custom_type_script = "uid://de2qd5etawdwy"
+
+[node name="Cadences" type="Node" unique_id=425706633]
+script = ExtResource("1_0qgma")
+cadence_dictionary = Dictionary[int, ExtResource("2_j86uu")]({
+0: SubResource("Resource_kmk5y"),
+1: SubResource("Resource_7b1or"),
+2: SubResource("Resource_ub42e")
+})
+cadence_array = Array[int]([0, 1, 2])

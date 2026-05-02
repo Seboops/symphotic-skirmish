@@ -66,4 +66,4 @@ func update_display() -> void:
 			flag1.visible = true
 		if beats == MusicGlobals.BEATS.SIXTEENTH:
 			flag1.visible = true
-			flag1.visible = true
+			flag2.visible = true

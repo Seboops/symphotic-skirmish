@@ -4,15 +4,13 @@
 [ext_resource type="Script" uid="uid://badiwg3hcqfm2" path="res://scripts/battle_panel.gd" id="2_46jaf"]
 [ext_resource type="PackedScene" uid="uid://cnt83e5wit46p" path="res://object_scenes/staff_line.tscn" id="2_vnfo7"]
 [ext_resource type="PackedScene" uid="uid://knm8pxlaf25g" path="res://object_scenes/chord.tscn" id="3_oqto3"]
-[ext_resource type="Script" uid="uid://dw33mksvqewop" path="res://scripts/chord.gd" id="3_utlya"]
 [ext_resource type="Script" uid="uid://hy88ftobjt8l" path="res://scripts/battle_music_player.gd" id="4_utlya"]
 [ext_resource type="AudioStream" uid="uid://bkygx1n7uxgow" path="res://sounds/samples/piano.wav" id="5_4x1pu"]
-
-[sub_resource type="Resource" id="Resource_o7la7"]
-script = ExtResource("3_utlya")
-key = 2
-length = 1
-metadata/_custom_type_script = "uid://dw33mksvqewop"
+[ext_resource type="Script" uid="uid://y0nlv52p7vod" path="res://scripts/chord_creator.gd" id="8_b820v"]
+[ext_resource type="Script" uid="uid://bblm6phhmtur7" path="res://scripts/chord_creator_nashville_number_button.gd" id="9_ns62g"]
+[ext_resource type="Script" uid="uid://ba6xivcx38pfh" path="res://scripts/chord_creator_add_number.gd" id="9_ws0wx"]
+[ext_resource type="Script" uid="uid://cguxkia1t08uy" path="res://scripts/cadence_book.gd" id="10_ws0wx"]
+[ext_resource type="PackedScene" uid="uid://0la3qwi25ens" path="res://object_scenes/chord_label.tscn" id="11_yw54o"]
 
 [node name="Node2D" type="Node2D" unique_id=335495613]
 
@@ -29,16 +27,13 @@ theme = ExtResource("1_pwo3x")
 
 [node name="Frame" type="Panel" parent="Battle UI/Battle UI" unique_id=1145406128]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 0.5
 grow_horizontal = 2
-grow_vertical = 2
 
 [node name="battle_panel" type="Panel" parent="Battle UI/Battle UI" unique_id=1487871216]
 layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.5
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -47,145 +42,28 @@ theme = ExtResource("1_pwo3x")
 theme_type_variation = &"PanelFrame"
 script = ExtResource("2_46jaf")
 
-[node name="Panel" type="Panel" parent="Battle UI/Battle UI/battle_panel" unique_id=1871746481]
-layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -465.0
-offset_top = 35.0
-offset_right = -20.0
-offset_bottom = -82.0
-grow_horizontal = 0
-grow_vertical = 2
-theme_type_variation = &"PanelFrame"
-
-[node name="TabBar" type="TabBar" parent="Battle UI/Battle UI/battle_panel/Panel" unique_id=1942629619]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = 14.0
-offset_top = 14.0
-offset_right = -14.0
-offset_bottom = 53.0
-grow_horizontal = 2
-current_tab = 0
-tab_count = 5
-tab_0/title = "Major"
-tab_1/title = "Minor"
-tab_2/title = "Diminished"
-tab_3/title = "Augmented"
-tab_4/title = "Sus"
-
-[node name="Add Notes" type="Control" parent="Battle UI/Battle UI/battle_panel/Panel" unique_id=703884863]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Label" type="Label" parent="Battle UI/Battle UI/battle_panel/Panel/Add Notes" unique_id=1409057209]
-layout_mode = 0
-offset_left = 52.0
-offset_top = 56.0
-offset_right = 137.0
-offset_bottom = 79.0
-text = "Add Notes:"
-
-[node name="6" type="Button" parent="Battle UI/Battle UI/battle_panel/Panel/Add Notes" unique_id=914725510]
-layout_mode = 0
-offset_left = 41.0
-offset_top = 80.0
-offset_right = 74.0
-offset_bottom = 141.0
-text = "6"
-
-[node name="7" type="Button" parent="Battle UI/Battle UI/battle_panel/Panel/Add Notes" unique_id=782750251]
-layout_mode = 0
-offset_left = 79.0
-offset_top = 80.0
-offset_right = 112.0
-offset_bottom = 141.0
-text = "7"
-
-[node name="Major 7" type="Button" parent="Battle UI/Battle UI/battle_panel/Panel/Add Notes" unique_id=2094292087]
-layout_mode = 0
-offset_left = 78.5
-offset_top = 142.0
-offset_right = 111.5
-offset_bottom = 175.0
-theme_override_font_sizes/font_size = 12
-text = "M7"
-
-[node name="flat 9" type="Button" parent="Battle UI/Battle UI/battle_panel/Panel/Add Notes" unique_id=168491869]
-layout_mode = 0
-offset_left = 115.0
-offset_top = 142.0
-offset_right = 148.0
-offset_bottom = 175.0
-theme_override_font_sizes/font_size = 12
-text = "M9"
-
-[node name="9" type="Button" parent="Battle UI/Battle UI/battle_panel/Panel/Add Notes" unique_id=760461198]
-layout_mode = 0
-offset_left = 115.0
-offset_top = 80.0
-offset_right = 148.0
-offset_bottom = 141.0
-text = "9
-"
-
-[node name="Add" type="Button" parent="Battle UI/Battle UI/battle_panel/Panel" unique_id=2025817488]
-layout_mode = 0
-offset_left = 57.0
-offset_top = 281.0
-offset_right = 129.0
-offset_bottom = 342.0
-disabled = true
-text = "Add"
-
-[node name="PanelContainer" type="PanelContainer" parent="Battle UI/Battle UI/battle_panel/Panel" unique_id=966192822]
-layout_mode = 0
-offset_right = 6.0
-offset_bottom = 6.0
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Battle UI/Battle UI/battle_panel/Panel/PanelContainer" unique_id=1051694646]
-layout_mode = 2
-text = "Adds extra damage when used as the final chord."
-
-[node name="Preview" type="PanelContainer" parent="Battle UI/Battle UI/battle_panel/Panel" unique_id=979279829]
-layout_mode = 0
-offset_left = 268.0
-offset_top = 88.0
-offset_right = 422.0
-offset_bottom = 228.0
-
-[node name="Chord" parent="Battle UI/Battle UI/battle_panel/Panel/Preview" unique_id=712423593 instance=ExtResource("3_oqto3")]
-layout_mode = 2
-
 [node name="MusicPlayer" type="PanelContainer" parent="Battle UI/Battle UI/battle_panel" unique_id=2120003404]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 31.0
-offset_top = 27.0
-offset_right = -479.0
-offset_bottom = -74.0
+anchor_bottom = 0.5
+offset_top = 51.0
+offset_bottom = -38.0
 grow_horizontal = 2
-grow_vertical = 2
 script = ExtResource("4_utlya")
 sample = ExtResource("5_4x1pu")
 chord_display_object = ExtResource("3_oqto3")
-chords = Array[ExtResource("3_utlya")]([SubResource("Resource_o7la7")])
 
 [node name="AudioStreamPlayerContainer" type="Node" parent="Battle UI/Battle UI/battle_panel/MusicPlayer" unique_id=1784877083]
 
 [node name="Timer" type="Timer" parent="Battle UI/Battle UI/battle_panel/MusicPlayer" unique_id=1510251750]
+wait_time = 0.125
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Battle UI/Battle UI/battle_panel/MusicPlayer" unique_id=133368187]
 modulate = Color(1, 1, 1, 0.8235294)
 layout_mode = 2
 size_flags_vertical = 4
+theme_override_constants/separation = 0
 
 [node name="StaffLine" parent="Battle UI/Battle UI/battle_panel/MusicPlayer/VBoxContainer" unique_id=229085 instance=ExtResource("2_vnfo7")]
 layout_mode = 2
@@ -203,67 +81,436 @@ layout_mode = 2
 [node name="StaffLine5" parent="Battle UI/Battle UI/battle_panel/MusicPlayer/VBoxContainer" unique_id=627366609 instance=ExtResource("2_vnfo7")]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Battle UI/Battle UI/battle_panel/MusicPlayer" unique_id=595777829]
+[node name="ChordsContainerContainer" type="Control" parent="Battle UI/Battle UI/battle_panel/MusicPlayer" unique_id=1516767513]
 layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Battle UI/Battle UI/battle_panel/MusicPlayer/ChordsContainerContainer" unique_id=595777829]
+layout_mode = 0
+offset_left = 115.0
+offset_right = 1146.0
+offset_bottom = 229.0
 theme_override_constants/separation = 128
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Battle UI/Battle UI/battle_panel" unique_id=2028906685]
+[node name="CadenceLabel" type="Label" parent="Battle UI/Battle UI/battle_panel/MusicPlayer" unique_id=1209067065]
+layout_mode = 2
+size_flags_vertical = 0
+text = "REGAL CADENCE"
+
+[node name="Control" type="Control" parent="Battle UI/Battle UI/battle_panel" unique_id=1925368520]
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -31.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="delete last" type="Button" parent="Battle UI/Battle UI/battle_panel/Control" unique_id=1548223014]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -30.5
+offset_right = 197.0
+offset_bottom = 30.5
+grow_vertical = 2
+text = "DELETE CHORD"
+
+[node name="clear" type="Button" parent="Battle UI/Battle UI/battle_panel/Control" unique_id=1853650863]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 227.0
+offset_top = -30.5
+offset_right = 351.0
+offset_bottom = 30.5
+grow_vertical = 2
+text = "CLEAR"
+
+[node name="Attack" type="Button" parent="Battle UI/Battle UI/battle_panel/Control" unique_id=1340484662]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -77.5
+offset_top = -30.5
+offset_right = 77.5
+offset_bottom = 30.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "ATTACK!"
+
+[node name="Creator" type="Panel" parent="Battle UI/Battle UI/battle_panel" unique_id=1871746481 node_paths=PackedStringArray("chord_display", "chord_player", "added_number_buttons")]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -457.0
-offset_top = -67.0
-offset_right = -28.0
-offset_bottom = -15.0
+offset_top = 40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"PanelFrame"
+script = ExtResource("8_b820v")
+chord_display = NodePath("Preview/Chord Scaler/Chord")
+chord_player = NodePath("../MusicPlayer")
+added_number_buttons = {
+0: NodePath("Add Notes/6"),
+1: NodePath("Add Notes/7"),
+2: NodePath("Add Notes/Major 7"),
+3: NodePath("Add Notes/flat 9"),
+4: NodePath("Add Notes/9")
+}
+
+[node name="TabBar" type="TabBar" parent="Battle UI/Battle UI/battle_panel/Creator" unique_id=1942629619]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 2.0
+offset_bottom = 49.0
+current_tab = 0
+tab_count = 5
+tab_0/title = "Major"
+tab_1/title = "Minor"
+tab_2/title = "Diminished"
+tab_3/title = "Augmented"
+tab_4/title = "Sus"
+
+[node name="Add Notes" type="Control" parent="Battle UI/Battle UI/battle_panel/Creator" unique_id=703884863]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 21.0
+offset_top = -58.0
+offset_right = 128.0
+offset_bottom = 58.0
+grow_vertical = 2
+
+[node name="6" type="Button" parent="Battle UI/Battle UI/battle_panel/Creator/Add Notes" unique_id=914725510 node_paths=PackedStringArray("chord_creator")]
+layout_mode = 0
+offset_top = 21.0
+offset_right = 33.0
+offset_bottom = 82.0
+toggle_mode = true
+text = "6"
+script = ExtResource("9_ws0wx")
+chord_creator = NodePath("../..")
+
+[node name="7" type="Button" parent="Battle UI/Battle UI/battle_panel/Creator/Add Notes" unique_id=782750251 node_paths=PackedStringArray("chord_creator")]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 21.0
+offset_right = 71.0
+offset_bottom = 82.0
+toggle_mode = true
+text = "7"
+script = ExtResource("9_ws0wx")
+added_number = 1
+chord_creator = NodePath("../..")
+
+[node name="Major 7" type="Button" parent="Battle UI/Battle UI/battle_panel/Creator/Add Notes" unique_id=2094292087 node_paths=PackedStringArray("chord_creator")]
+layout_mode = 0
+offset_left = 37.5
+offset_top = 83.0
+offset_right = 70.5
+offset_bottom = 116.0
+theme_override_font_sizes/font_size = 12
+toggle_mode = true
+text = "M7"
+script = ExtResource("9_ws0wx")
+added_number = 2
+chord_creator = NodePath("../..")
+
+[node name="flat 9" type="Button" parent="Battle UI/Battle UI/battle_panel/Creator/Add Notes" unique_id=168491869 node_paths=PackedStringArray("chord_creator")]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 83.0
+offset_right = 107.0
+offset_bottom = 116.0
+theme_override_font_sizes/font_size = 12
+toggle_mode = true
+text = "M9"
+script = ExtResource("9_ws0wx")
+added_number = 3
+chord_creator = NodePath("../..")
+
+[node name="9" type="Button" parent="Battle UI/Battle UI/battle_panel/Creator/Add Notes" unique_id=760461198 node_paths=PackedStringArray("chord_creator")]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 21.0
+offset_right = 107.0
+offset_bottom = 82.0
+toggle_mode = true
+text = "9
+"
+script = ExtResource("9_ws0wx")
+added_number = 4
+chord_creator = NodePath("../..")
+
+[node name="Label" type="Label" parent="Battle UI/Battle UI/battle_panel/Creator/Add Notes" unique_id=1409057209]
+layout_mode = 1
+offset_right = 107.0
+offset_bottom = 116.0
+text = "Add Notes:"
+
+[node name="Add" type="Button" parent="Battle UI/Battle UI/battle_panel/Creator" unique_id=2025817488]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -82.0
+offset_top = -30.5
+offset_right = -10.0
+offset_bottom = 30.5
 grow_horizontal = 0
+grow_vertical = 2
+disabled = true
+text = "Add"
+
+[node name="Preview" type="PanelContainer" parent="Battle UI/Battle UI/battle_panel/Creator" unique_id=979279829]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -293.0
+offset_top = 14.0
+offset_right = -92.0
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Chord Scaler" type="Control" parent="Battle UI/Battle UI/battle_panel/Creator/Preview" unique_id=2109748295]
+layout_mode = 2
+
+[node name="Chord" parent="Battle UI/Battle UI/battle_panel/Creator/Preview/Chord Scaler" unique_id=712423593 instance=ExtResource("3_oqto3")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Battle UI/Battle UI/battle_panel/Creator" unique_id=2028906685]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -70.0
+offset_right = 439.0
+offset_bottom = -9.0
 grow_vertical = 0
 
-[node name="I" type="Button" parent="Battle UI/Battle UI/battle_panel/HBoxContainer" unique_id=1731594512]
+[node name="I" type="Button" parent="Battle UI/Battle UI/battle_panel/Creator/HBoxContainer" unique_id=1731594512 node_paths=PackedStringArray("chord_creator")]
 modulate = Color(1, 0, 0, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "I"
+script = ExtResource("9_ns62g")
+chord_creator = NodePath("../..")
 
-[node name="II" type="Button" parent="Battle UI/Battle UI/battle_panel/HBoxContainer" unique_id=2143763157]
+[node name="II" type="Button" parent="Battle UI/Battle UI/battle_panel/Creator/HBoxContainer" unique_id=2143763157 node_paths=PackedStringArray("chord_creator")]
 modulate = Color(0, 0.59767693, 0.70749736, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "ii"
+script = ExtResource("9_ns62g")
+nashville_number = 2
+chord_creator = NodePath("../..")
 
-[node name="III" type="Button" parent="Battle UI/Battle UI/battle_panel/HBoxContainer" unique_id=1846376974]
+[node name="III" type="Button" parent="Battle UI/Battle UI/battle_panel/Creator/HBoxContainer" unique_id=1846376974 node_paths=PackedStringArray("chord_creator")]
 modulate = Color(1, 0.7529412, 0, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "iii"
+script = ExtResource("9_ns62g")
+nashville_number = 3
+chord_creator = NodePath("../..")
 
-[node name="IV" type="Button" parent="Battle UI/Battle UI/battle_panel/HBoxContainer" unique_id=1351784475]
+[node name="IV" type="Button" parent="Battle UI/Battle UI/battle_panel/Creator/HBoxContainer" unique_id=1351784475 node_paths=PackedStringArray("chord_creator")]
 modulate = Color(0.99955577, 0.5487658, 1.1551381e-06, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "IV"
+script = ExtResource("9_ns62g")
+nashville_number = 4
+chord_creator = NodePath("../..")
 
-[node name="V" type="Button" parent="Battle UI/Battle UI/battle_panel/HBoxContainer" unique_id=1170609559]
+[node name="V" type="Button" parent="Battle UI/Battle UI/battle_panel/Creator/HBoxContainer" unique_id=1170609559 node_paths=PackedStringArray("chord_creator")]
 modulate = Color(0, 0.21176471, 1, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "V"
+script = ExtResource("9_ns62g")
+nashville_number = 5
+chord_creator = NodePath("../..")
 
-[node name="VI" type="Button" parent="Battle UI/Battle UI/battle_panel/HBoxContainer" unique_id=1523877669]
+[node name="VI" type="Button" parent="Battle UI/Battle UI/battle_panel/Creator/HBoxContainer" unique_id=1523877669 node_paths=PackedStringArray("chord_creator")]
 modulate = Color(0.2558572, 0.8816805, 0, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "vi"
+script = ExtResource("9_ns62g")
+nashville_number = 6
+chord_creator = NodePath("../..")
 
-[node name="VII" type="Button" parent="Battle UI/Battle UI/battle_panel/HBoxContainer" unique_id=722427965]
+[node name="VII" type="Button" parent="Battle UI/Battle UI/battle_panel/Creator/HBoxContainer" unique_id=722427965 node_paths=PackedStringArray("chord_creator")]
 modulate = Color(0.79775906, 0.0008688563, 0.8585185, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "viiº
 "
+script = ExtResource("9_ns62g")
+nashville_number = 7
+chord_creator = NodePath("../..")
+
+[node name="Cadences" type="Button" parent="Battle UI/Battle UI/battle_panel/Creator" unique_id=1674455016]
+layout_mode = 0
+offset_left = 522.0
+offset_top = 219.0
+offset_right = 630.0
+offset_bottom = 268.0
+text = "Cadences"
+
+[node name="Button2" type="Button" parent="Battle UI/Battle UI/battle_panel/Creator" unique_id=900973862]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -381.0
+offset_top = -45.0
+offset_right = -300.0
+offset_bottom = 4.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "Faster"
+
+[node name="Slower" type="Button" parent="Battle UI/Battle UI/battle_panel/Creator" unique_id=2111253219]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -373.0
+offset_top = 10.0
+offset_right = -300.0
+offset_bottom = 59.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "Slower"
+
+[node name="Cadences" type="Panel" parent="Battle UI/Battle UI" unique_id=1103044470 node_paths=PackedStringArray("cadence_name", "cadence_description", "chord_label_container")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 38.0
+offset_top = 44.0
+offset_right = -38.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"PanelFrame"
+script = ExtResource("10_ws0wx")
+cadence_name = NodePath("Panel/VBoxContainer/Label")
+cadence_description = NodePath("Panel/VBoxContainer/RichTextLabel")
+chord_label_container = NodePath("Panel/VBoxContainer/HBoxContainer")
+chord_label_object = ExtResource("11_yw54o")
+
+[node name="Button" type="Button" parent="Battle UI/Battle UI/Cadences" unique_id=1848058895]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 94.0
+offset_bottom = 52.0
+text = "Close"
+
+[node name="NextCadence" type="Button" parent="Battle UI/Battle UI/Cadences" unique_id=51997398]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 115.0
+offset_top = -61.0
+offset_right = 176.0
+offset_bottom = -12.0
+grow_vertical = 0
+text = "Next"
+
+[node name="PreviousCadence" type="Button" parent="Battle UI/Battle UI/Cadences" unique_id=1728128578]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -61.0
+offset_right = 111.0
+offset_bottom = -12.0
+grow_vertical = 0
+text = "Previous
+"
+
+[node name="Panel" type="Panel" parent="Battle UI/Battle UI/Cadences" unique_id=976264475]
+layout_mode = 0
+offset_left = 559.0
+offset_top = 25.0
+offset_right = 1052.0
+offset_bottom = 531.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Battle UI/Battle UI/Cadences/Panel" unique_id=1458945224]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_top = 15.0
+offset_right = -19.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Battle UI/Battle UI/Cadences/Panel/VBoxContainer" unique_id=1122746567]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "PLAGAL CADENCE"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Battle UI/Battle UI/Cadences/Panel/VBoxContainer" unique_id=120993264]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Battle UI/Battle UI/Cadences/Panel/VBoxContainer" unique_id=261912704]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Battle UI/Battle UI/Cadences/Panel/VBoxContainer" unique_id=1586064339]
+layout_mode = 2
+text = "Deals 5 points of damage."
+fit_content = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=719716970]
 
 [connection signal="timeout" from="Battle UI/Battle UI/battle_panel/MusicPlayer/Timer" to="Battle UI/Battle UI/battle_panel/MusicPlayer" method="_on_timer_timeout"]
+[connection signal="pressed" from="Battle UI/Battle UI/battle_panel/Control/delete last" to="Battle UI/Battle UI/battle_panel/MusicPlayer" method="delete_last_chord"]
+[connection signal="pressed" from="Battle UI/Battle UI/battle_panel/Control/clear" to="Battle UI/Battle UI/battle_panel/MusicPlayer" method="clear"]
+[connection signal="pressed" from="Battle UI/Battle UI/battle_panel/Control/Attack" to="Battle UI/Battle UI/battle_panel/MusicPlayer" method="play"]
+[connection signal="tab_changed" from="Battle UI/Battle UI/battle_panel/Creator/TabBar" to="Battle UI/Battle UI/battle_panel/Creator" method="_on_tab_bar_tab_changed"]
+[connection signal="pressed" from="Battle UI/Battle UI/Cadences/Button" to="Battle UI/Battle UI/Cadences" method="close"]
+[connection signal="pressed" from="Battle UI/Battle UI/Cadences/NextCadence" to="Battle UI/Battle UI/Cadences" method="next_cadence"]
+[connection signal="pressed" from="Battle UI/Battle UI/Cadences/PreviousCadence" to="Battle UI/Battle UI/Cadences" method="previous_cadence"]

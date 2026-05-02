@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b7cdkogkir8mx" path="res://sprites/black.png" id="1_88pew"]
 
 [node name="StaffLine" type="Control" unique_id=229085]
-custom_minimum_size = Vector2(0, 24)
+custom_minimum_size = Vector2(0, 22)
 layout_mode = 3
 anchors_preset = 0
 
@@ -16,7 +16,7 @@ anchor_bottom = 0.5
 offset_left = -0.5
 offset_top = -2.5
 offset_right = 0.5
-offset_bottom = 2.5
+offset_bottom = 1.5
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_88pew")
