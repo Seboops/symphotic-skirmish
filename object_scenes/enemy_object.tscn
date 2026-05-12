@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://ccb1mnhqe6g5d"]
+
+[ext_resource type="Script" uid="uid://b7d7hs1ljyo1a" path="res://game_scenes/enemy_object.gd" id="1_e4sde"]
+[ext_resource type="Texture2D" uid="uid://djigw65e4sy6j" path="res://sprites/enemy_debug.png" id="2_pikrl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethid"]
+atlas = ExtResource("2_pikrl")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncn8f"]
+atlas = ExtResource("2_pikrl")
+region = Rect2(0, 0, 128, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gt8e6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethid")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ncn8f")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="EnemyObject" type="Control" unique_id=987071161 node_paths=PackedStringArray("copy")]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_e4sde")
+copy = NodePath("AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1531539001]
+sprite_frames = SubResource("SpriteFrames_gt8e6")
+frame_progress = 0.49080187
+centered = false

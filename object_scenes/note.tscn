@@ -30,6 +30,7 @@ accidental_textures = Dictionary[int, Texture2D]({
 2: ExtResource("6_20ftr"),
 3: ExtResource("7_k5hbp")
 })
+flip_note_head = null
 
 [node name="head" type="TextureRect" parent="." unique_id=858214872]
 layout_mode = 1
@@ -49,7 +50,6 @@ pivot_offset = Vector2(2, 63)
 texture = ExtResource("5_20ftr")
 
 [node name="flag" type="TextureRect" parent="stalk" unique_id=1224724386]
-visible = false
 layout_mode = 0
 offset_left = 4.0
 offset_right = 19.0
@@ -66,6 +66,7 @@ offset_bottom = 66.0
 texture = ExtResource("6_k5hbp")
 
 [node name="dot" type="TextureRect" parent="." unique_id=52619634]
+visible = false
 layout_mode = 0
 offset_left = 18.0
 offset_top = 4.0
@@ -79,4 +80,3 @@ offset_left = -41.0
 offset_top = -22.0
 offset_right = -21.0
 offset_bottom = 23.0
-texture = ExtResource("5_j1nm2")

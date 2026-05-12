@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bf4harl505513"]
+
+[ext_resource type="Script" uid="uid://bg3453fy3rxcd" path="res://scripts/cadence_card.gd" id="1_67mmu"]
+[ext_resource type="Texture2D" uid="uid://d2gubrsoee4lt" path="res://sprites/card.png" id="2_j353i"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_17o1o"]
+font_size = 13
+font_color = Color(0, 0, 0, 1)
+
+[node name="CadenceCard" type="Control" unique_id=845590865]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 90.0
+offset_top = -31.0
+offset_right = 199.0
+offset_bottom = 121.0
+script = ExtResource("1_67mmu")
+
+[node name="FrontImage" type="TextureRect" parent="." unique_id=919611743]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(54.5, 76)
+texture = ExtResource("2_j353i")
+
+[node name="Label" type="Label" parent="FrontImage" unique_id=2013103552]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "This is the ultimate power"
+label_settings = SubResource("LabelSettings_17o1o")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

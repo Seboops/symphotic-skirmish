@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://d0ajvdf6pxtmd"]
+
+[node name="EnemySelectionButton" type="Button" unique_id=1973021837]
+theme_override_font_sizes/font_size = 32
+text = "Asdfmovie"

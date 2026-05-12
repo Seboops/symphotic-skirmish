@@ -29,6 +29,7 @@ func update_big():
 	else:
 		roman_numeral = roman_numeral.to_upper()
 	text += roman_numeral
+	
 	if chord_data.add_sixth:
 		text += "6"
 func update_small():
@@ -46,5 +47,6 @@ func update_small():
 		smalltext += "add♭9"
 	if chord_data.add_ninth:
 		smalltext += "add9"
-	
+	if chord_data.triad == MusicGlobals.TRIADS.SUSPENDED:
+		smalltext += "sus4"
 	small_label.text = smalltext

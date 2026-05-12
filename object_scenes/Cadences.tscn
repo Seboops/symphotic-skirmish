@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c1nhfv1p3cc42" path="res://scripts/cadences.gd" id="1_0qgma"]
 [ext_resource type="Script" uid="uid://de2qd5etawdwy" path="res://scripts/cadence.gd" id="2_j86uu"]
 [ext_resource type="Script" uid="uid://dw33mksvqewop" path="res://scripts/chord.gd" id="3_qcjhu"]
+[ext_resource type="Script" uid="uid://ctlqixg06242n" path="res://scripts/resource_scripts/damage_values.gd" id="4_qcjhu"]
 
 [sub_resource type="Resource" id="Resource_3e1ud"]
 script = ExtResource("3_qcjhu")
@@ -13,11 +14,29 @@ metadata/_custom_type_script = "uid://dw33mksvqewop"
 script = ExtResource("3_qcjhu")
 metadata/_custom_type_script = "uid://dw33mksvqewop"
 
+[sub_resource type="Resource" id="Resource_fodby"]
+script = ExtResource("4_qcjhu")
+damages = Dictionary[int, float]({
+0: 1.0
+})
+metadata/_custom_type_script = "uid://ctlqixg06242n"
+
+[sub_resource type="Resource" id="Resource_kev2u"]
+script = ExtResource("4_qcjhu")
+damages = Dictionary[int, float]({
+0: 2.0
+})
+metadata/_custom_type_script = "uid://ctlqixg06242n"
+
 [sub_resource type="Resource" id="Resource_kmk5y"]
 script = ExtResource("2_j86uu")
-cadence_name = "Regal Cadence"
+cadence_name = "Plagal Cadence"
 chords = Array[ExtResource("3_qcjhu")]([SubResource("Resource_3e1ud"), SubResource("Resource_5mjvg")])
 description = "Does 1 point of damage. +2 damage if it ends the song."
+damages = Dictionary[int, ExtResource("4_qcjhu")]({
+0: SubResource("Resource_fodby"),
+1: SubResource("Resource_kev2u")
+})
 metadata/_custom_type_script = "uid://de2qd5etawdwy"
 
 [sub_resource type="Resource" id="Resource_j86uu"]
@@ -29,11 +48,29 @@ metadata/_custom_type_script = "uid://dw33mksvqewop"
 script = ExtResource("3_qcjhu")
 metadata/_custom_type_script = "uid://dw33mksvqewop"
 
+[sub_resource type="Resource" id="Resource_jcuh0"]
+script = ExtResource("4_qcjhu")
+damages = Dictionary[int, float]({
+0: 2.0
+})
+metadata/_custom_type_script = "uid://ctlqixg06242n"
+
+[sub_resource type="Resource" id="Resource_fxqwy"]
+script = ExtResource("4_qcjhu")
+damages = Dictionary[int, float]({
+0: 1.0
+})
+metadata/_custom_type_script = "uid://ctlqixg06242n"
+
 [sub_resource type="Resource" id="Resource_7b1or"]
 script = ExtResource("2_j86uu")
 cadence_name = "Half Cadence"
 chords = Array[ExtResource("3_qcjhu")]([SubResource("Resource_j86uu"), SubResource("Resource_qcjhu")])
 description = "Deals 2 damage. +1 Damage if it ends the song."
+damages = Dictionary[int, ExtResource("4_qcjhu")]({
+0: SubResource("Resource_jcuh0"),
+1: SubResource("Resource_fxqwy")
+})
 metadata/_custom_type_script = "uid://de2qd5etawdwy"
 
 [sub_resource type="Resource" id="Resource_euh6d"]
@@ -47,11 +84,21 @@ triad = 1
 nashville_number = 4
 metadata/_custom_type_script = "uid://dw33mksvqewop"
 
+[sub_resource type="Resource" id="Resource_uaw7p"]
+script = ExtResource("4_qcjhu")
+damages = Dictionary[int, float]({
+1: 1.0
+})
+metadata/_custom_type_script = "uid://ctlqixg06242n"
+
 [sub_resource type="Resource" id="Resource_ub42e"]
 script = ExtResource("2_j86uu")
 cadence_name = "Falling Four"
 chords = Array[ExtResource("3_qcjhu")]([SubResource("Resource_euh6d"), SubResource("Resource_3f2te")])
 description = "Inflicts 1 sadness point."
+damages = Dictionary[int, ExtResource("4_qcjhu")]({
+0: SubResource("Resource_uaw7p")
+})
 metadata/_custom_type_script = "uid://de2qd5etawdwy"
 
 [node name="Cadences" type="Node" unique_id=425706633]

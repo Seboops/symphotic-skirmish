@@ -32,10 +32,12 @@ static func get_array_of_notes_away_from_middle_C(root_from_middle_C : int, tria
 			triad_third_offset = 4
 		TRIADS.MINOR, TRIADS.DIMINISHED:
 			triad_third_offset = 3
+		TRIADS.SUSPENDED:
+			triad_third_offset = 5
 	note_array.append(root_from_middle_C + triad_third_offset)
 	var triad_fifth_offset : int
 	match triad:
-		TRIADS.MAJOR, TRIADS.MINOR:
+		TRIADS.MAJOR, TRIADS.MINOR, TRIADS.SUSPENDED:
 			triad_fifth_offset = 7
 		TRIADS.DIMINISHED:
 			triad_fifth_offset = 6

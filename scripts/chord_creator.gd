@@ -4,12 +4,14 @@ class_name ChordCreator
 @onready var add_button : Button = $Add
 @export var chord_display : ChordDisplay
 @export var chord_player : MusicPlayer
+@export var chord_label : ChordLabel
 @onready var chord_data : ChordData = ChordData.new()
 enum ADDED_NUMBERS {SIXTH,SEVENTH,MAJOR_SEVENTH,FLAT_NINTH,NINTH}
 @export var added_number_buttons : Dictionary[ADDED_NUMBERS,Button]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	chord_display.chord_data = chord_data
+	chord_label.chord_data = chord_data
 	add_button.pressed.connect(add_chord)
 
 func add_chord():
@@ -19,6 +21,7 @@ func add_chord():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func update_chord_display():
 	chord_display.refresh()
+	chord_label.update_both()
 	add_button.disabled = false
 
 
@@ -57,3 +60,27 @@ func set_added_number(added_number : ADDED_NUMBERS, set_to:bool):
 				chord_data.add_flat_ninth = false
 				added_number_buttons[ADDED_NUMBERS.FLAT_NINTH].button_pressed = false
 	update_chord_display()
+
+
+func _on_slower_button_pressed() -> void:
+	var found_key = false
+	for i in MusicGlobals.BEATS.keys():
+		if found_key:
+			chord_data.length = MusicGlobals.BEATS.get(i)
+			update_chord_display()
+			return
+		if i == MusicGlobals.BEATS.find_key(chord_data.length):
+			found_key = true
+	#chord_data.length = MusicGlobals.BEATS.keys()[0]
+
+func _on_faster_button_pressed() -> void:
+	var keys_reversed = MusicGlobals.BEATS.keys(); keys_reversed.reverse()
+	var found_key = false
+	for i in keys_reversed:
+		if found_key:
+			chord_data.length = MusicGlobals.BEATS.get(i)
+			update_chord_display()
+			return
+		if i == MusicGlobals.BEATS.find_key(chord_data.length):
+			found_key = true
+	#chord_data.length = keys_reversed[0]

@@ -26,6 +26,8 @@ func refresh():
 	note_array = MusicGlobals.get_note_int_array_from_chord_data(chord_data)
 	var reversed_array : Array[int] = note_array.duplicate(); reversed_array.reverse()
 	var note_id :int = reversed_array.size()-1
+	var last_displacement = -INF
+	var flipped_last = false
 	for i in reversed_array:
 		var new_note = note_object.instantiate()
 		if new_note is Note:
@@ -39,10 +41,15 @@ func refresh():
 			displacement = octaves * 7
 			if i%12 != 0:
 				displacement += MusicGlobals.half_steps_to_line_space_changes[wrapi(i,0,12)]
-				## this should only apply to flat keys.
+				## this should only apply to flat keys. Add this back in once you add keys functionality.  
 				#if !is_note_from_middle_C_in_scale(i):
 					#displacement += 1
 			new_note.position = Vector2.UP * (note_separation*(displacement+middle_C_position))
-			
+			if abs(displacement - last_displacement) <= 1 and !flipped_last:
+				new_note.flip_note_head = true
+				flipped_last = true
+			else:
+				flipped_last = false
+			last_displacement = displacement
 		else:
 			new_note.queue_free()

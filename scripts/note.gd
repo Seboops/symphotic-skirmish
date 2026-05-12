@@ -4,6 +4,7 @@ class_name Note
 enum HEAD_TEXTURES {QUARTER,HALF,WHOLE}
 enum ACCIDENTALS {NONE,SHARP,FLAT,NATURAL}
 
+
 @export var beats : MusicGlobals.BEATS = 1
 @export var accidental : ACCIDENTALS
 
@@ -22,6 +23,10 @@ enum ACCIDENTALS {NONE,SHARP,FLAT,NATURAL}
 @onready var last_position : Vector2 = global_position
 var stalk_angular_velocity : float = 0
 var stalk_length : float = 62
+
+@export var flip_note_head : bool
+var note_head_position_when_flipped : Vector2 = Vector2(13,-16)
+var note_head_position_when_not_flipped : Vector2 = Vector2(-16,-16)
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	update_display()
@@ -43,6 +48,10 @@ func _process(delta: float) -> void:
 	
 	last_position = global_position
 func update_display() -> void:
+	if flip_note_head:
+		head.position = note_head_position_when_flipped
+	else:
+		head.position = note_head_position_when_not_flipped
 	stalk_angular_velocity = 0
 	stalk.rotation = 0
 	flag1.visible = false

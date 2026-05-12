@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bjlw44tvxqp12"]
+
+[ext_resource type="Script" uid="uid://d3vrq52jq7k2r" path="res://game_scenes/damage_value_preview.gd" id="1_5fwjm"]
+
+[node name="DamageValuePreview" type="VBoxContainer" unique_id=1408147621]
+script = ExtResource("1_5fwjm")

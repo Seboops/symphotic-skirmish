@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cavls87gxowo4"]
+
+[ext_resource type="Script" uid="uid://ci5nwehoydnc8" path="res://game_scenes/status_bar.gd" id="1_l36x7"]
+
+[node name="StatusBar" type="HBoxContainer" unique_id=1015335782]
+offset_right = 252.0
+offset_bottom = 23.0
+theme_override_constants/separation = 0
+script = ExtResource("1_l36x7")
+
+[node name="Label" type="Label" parent="." unique_id=592810642]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Health: 0"
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1308219495]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+value = 62.38
+show_percentage = false

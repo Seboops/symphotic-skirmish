@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cxcqvv4ds00qg"]
+
+[ext_resource type="Script" uid="uid://bmjhrfe0vrg0w" path="res://object_scenes/info_status_indicator.gd" id="1_i7c02"]
+
+[node name="Status" type="PanelContainer" unique_id=895210411]
+custom_minimum_size = Vector2(64, 12)
+script = ExtResource("1_i7c02")
+
+[node name="Label" type="Label" parent="." unique_id=641081615]
+layout_mode = 2
+text = "Sad"
+horizontal_alignment = 1
