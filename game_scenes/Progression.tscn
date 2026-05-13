@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dd45yyryb38r6"]
+
+[ext_resource type="Script" uid="uid://buy45rhyxscsn" path="res://progression.gd" id="1_xkhse"]
+[ext_resource type="Script" uid="uid://du00nl6xouvyn" path="res://scripts/resource_scripts/level.gd" id="2_h0pv4"]
+[ext_resource type="Script" uid="uid://5xrqvikep3lw" path="res://scripts/enemy.gd" id="3_jrotj"]
+[ext_resource type="Texture2D" uid="uid://g5l6if843qrg" path="res://sprites/enemy_debug_dead.png" id="3_sgexp"]
+[ext_resource type="Texture2D" uid="uid://djigw65e4sy6j" path="res://sprites/enemy_debug.png" id="4_jst81"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bgwn0"]
+atlas = ExtResource("4_jst81")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ew0ln"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_sgexp")
+}],
+"loop": true,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bgwn0")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_ih6xl"]
+script = ExtResource("3_jrotj")
+max_number_of_chords = 3
+enemy_name = "Red Eyorb"
+enemy_description = "A floating red eyeball that can somehow hear music"
+sprite_frames = SubResource("SpriteFrames_ew0ln")
+custom_minimum_size = Vector2(128, 128)
+cadences_unlocked = Array[int]([0, 1])
+max_health = 7.0
+constitution = 2.0
+metadata/_custom_type_script = "uid://5xrqvikep3lw"
+
+[sub_resource type="Resource" id="Resource_jst81"]
+script = ExtResource("2_h0pv4")
+findable_enemies = Array[int]([0])
+findable_cadences = Array[int]([0, 1, 2])
+metadata/_custom_type_script = "uid://du00nl6xouvyn"
+
+[node name="Progression" type="Node" unique_id=1103873668]
+script = ExtResource("1_xkhse")
+enemies = Dictionary[int, ExtResource("3_jrotj")]({
+0: SubResource("Resource_ih6xl")
+})
+level_data = Array[ExtResource("2_h0pv4")]([SubResource("Resource_jst81")])

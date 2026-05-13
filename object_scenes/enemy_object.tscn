@@ -25,12 +25,12 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="EnemyObject" type="Control" unique_id=987071161 node_paths=PackedStringArray("copy")]
+[node name="EnemyObject" type="Control" unique_id=987071161]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 3
 anchors_preset = 0
+size_flags_vertical = 0
 script = ExtResource("1_e4sde")
-copy = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1531539001]
 sprite_frames = SubResource("SpriteFrames_gt8e6")

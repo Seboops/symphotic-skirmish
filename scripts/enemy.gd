@@ -3,7 +3,7 @@ class_name Enemy
 enum STATUS {SAD}
 const status_names : Dictionary[STATUS,String] = {STATUS.SAD:"Sad"}
 
-
+@export var max_number_of_chords : int
 @export var enemy_name : String
 @export_multiline var enemy_description : String
 ## must have "idle", "attacking", and "dead" animations.
@@ -23,6 +23,7 @@ var health : float
 var sadness_points : float = 0
 
 signal on_dead
+signal on_revived
 var dead = false
 
 
@@ -44,4 +45,7 @@ func check_for_effects():
 	if health <= 0: 
 		on_dead.emit()
 		dead = true
+	else:
+		on_revived.emit()
+		dead = false
 	statuses.set(STATUS.SAD,sadness_points > constitution)

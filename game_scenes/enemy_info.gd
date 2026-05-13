@@ -12,13 +12,18 @@ class_name EnemyInfoMenu
 @export var status_bar_object : PackedScene
 @export var status_object : PackedScene
 @export var multiplier_label_object : PackedScene
+
+@export var battlefield : Battlefield
+
+var displaying_player : bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	update()
 
-func update(new_enemy_data : Enemy = null):
+func update(new_enemy_data : Enemy = null, is_player : bool = false):
 	if new_enemy_data:
 		enemy_data = new_enemy_data
+	displaying_player = is_player
 	title.text = enemy_data.enemy_name
 	preview_texture.texture = enemy_data.sprite_frames.get_frame_texture("idle",0)
 	description.text = enemy_data.enemy_description
@@ -66,6 +71,8 @@ func add_status_bar(name : String, value : float, max_value : float):
 	else:
 		new_status_bar.queue_free()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func back_button():
+	if displaying_player:
+		battlefield.open_select_enemy_menu()
+	else:
+		battlefield.open_action_menu()

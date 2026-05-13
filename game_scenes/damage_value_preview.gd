@@ -29,13 +29,13 @@ func initialize():
 		damage_labels.set(i,new_label)
 	
 
-func update_with(damage_value : DamageValue):
+func update_with(new_damage_value : DamageValue):
 	if !initialized: initialize()
 	for i in damage_labels.keys():
-		if damage_value.damages.get(i,0) == 0:
+		if new_damage_value.damages.get(i,0) == 0:
 			damage_labels[i].visible = false
 		else:
 			damage_labels[i].visible = true
-			damage_labels[i].text = damage_prefixes.get(i,i) + str(damage_value.damages.get(i,0)) 
+			damage_labels[i].text = damage_prefixes.get(i,i) + str(new_damage_value.damages.get(i,0)) 
 			
 	

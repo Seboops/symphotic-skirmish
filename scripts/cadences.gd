@@ -16,5 +16,5 @@ var pinned_cadence : CADENCES = CADENCES.NONE:
 
 signal pinned_cadence_changed(new_value : CADENCES)
 
-func get_unlocked_cadence(id : int):
+func get_unlocked_cadence(id : int) -> Cadence:
 	return cadence_dictionary[unlocked_cadences[id]]

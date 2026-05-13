@@ -1,10 +1,11 @@
 extends HBoxContainer
+class_name EnemySelectionMenu
 @export var battlefield : Battlefield
 @export var enemy_container : EnemyContainer
 
 @export var enemy_selection_button_object : PackedScene
 
-@onready var enemy_selection_container : Control = $EnemySelectionContainer
+@onready var enemy_selection_container : VFlowContainer = $EnemySelectionContainer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,9 +19,11 @@ func refresh():
 			var new_enemy_selection_button = enemy_selection_button_object.instantiate() 
 			if new_enemy_selection_button is Button:
 				new_enemy_selection_button.text = i.enemy_data.enemy_name
+				if i.enemy_data.dead: 
+					new_enemy_selection_button.modulate = Color.RED
 				new_enemy_selection_button.pressed.connect(func (): battlefield.on_enemy_selected(i))
 				new_enemy_selection_button.pressed.connect(on_button_pressed)
-				add_child.call_deferred(new_enemy_selection_button)
+				enemy_selection_container.add_child.call_deferred(new_enemy_selection_button)
 			else:
 				new_enemy_selection_button.queue_free()
 

@@ -27,7 +27,7 @@ func refresh():
 	var reversed_array : Array[int] = note_array.duplicate(); reversed_array.reverse()
 	var note_id :int = reversed_array.size()-1
 	var last_displacement = -INF
-	var flipped_last = false
+	var flipped_last = true # set to true so the first note isn't flipped
 	for i in reversed_array:
 		var new_note = note_object.instantiate()
 		if new_note is Note:

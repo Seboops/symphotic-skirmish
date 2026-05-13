@@ -14,7 +14,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 func next_cadence():
@@ -65,4 +65,4 @@ func open() -> void:
 
 
 func pin_current_cadence() -> void:
-	CadencesHandler.pinned_cadence = current_cadence
+	CadencesHandler.pinned_cadence = CadencesHandler.unlocked_cadences[current_cadence]

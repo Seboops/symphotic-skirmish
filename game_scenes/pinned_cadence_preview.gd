@@ -18,6 +18,3 @@ func _pinned_cadence_changed(new_value : CadenceHandlerClass.CADENCES):
 		else:
 			push_warning("new chord label for CadencePreview is not a ChordLabel object.")
 			new_chord_label.queue_free()
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

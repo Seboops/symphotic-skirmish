@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://bkygx1n7uxgow" path="res://sounds/samples/piano.wav" id="5_4x1pu"]
 [ext_resource type="Texture2D" uid="uid://cjsg0w82vkocg" path="res://sprites/info_icon.png" id="5_apj5l"]
 [ext_resource type="Script" uid="uid://brgtwdmx3fp64" path="res://game_scenes/enemy_info.gd" id="6_f4n76"]
+[ext_resource type="Texture2D" uid="uid://g5l6if843qrg" path="res://sprites/enemy_debug_dead.png" id="7_ewgii"]
 [ext_resource type="Script" uid="uid://5xrqvikep3lw" path="res://scripts/enemy.gd" id="7_pjnoh"]
 [ext_resource type="PackedScene" uid="uid://cavls87gxowo4" path="res://game_scenes/info_status_bar.tscn" id="7_ta8pj"]
 [ext_resource type="Script" uid="uid://y0nlv52p7vod" path="res://scripts/chord_creator.gd" id="8_b820v"]
@@ -19,6 +20,7 @@
 [ext_resource type="Script" uid="uid://bblm6phhmtur7" path="res://scripts/chord_creator_nashville_number_button.gd" id="9_ns62g"]
 [ext_resource type="Script" uid="uid://ba6xivcx38pfh" path="res://scripts/chord_creator_add_number.gd" id="9_ws0wx"]
 [ext_resource type="PackedScene" uid="uid://0ejn1puln84e" path="res://object_scenes/multiplier_label.tscn" id="10_ew0ln"]
+[ext_resource type="Texture2D" uid="uid://4ls4mh8xils4" path="res://sprites/select_enemy_icon.png" id="10_pxnj0"]
 [ext_resource type="Script" uid="uid://cguxkia1t08uy" path="res://scripts/cadence_book.gd" id="10_ws0wx"]
 [ext_resource type="Script" uid="uid://bh66qfiulbp3k" path="res://game_scenes/enemy_selection_screen.gd" id="11_gb2ia"]
 [ext_resource type="Script" uid="uid://dw33mksvqewop" path="res://scripts/chord.gd" id="11_ssmtc"]
@@ -30,6 +32,7 @@
 [ext_resource type="Texture2D" uid="uid://cmrle1yxlht7n" path="res://sprites/grass.png" id="16_wg1qj"]
 [ext_resource type="Texture2D" uid="uid://uiixfmchy78p" path="res://sprites/player_debug.png" id="17_ygsj6"]
 [ext_resource type="Texture2D" uid="uid://djigw65e4sy6j" path="res://sprites/enemy_debug.png" id="18_ygsj6"]
+[ext_resource type="Texture2D" uid="uid://bf1nv3tf8bdss" path="res://sprites/enemies_attack.png" id="19_ethid"]
 
 [sub_resource type="Animation" id="Animation_f315n"]
 length = 0.001
@@ -239,6 +242,20 @@ tracks/3/keys = {
 "update": 0,
 "values": [35.0, 0.0]
 }
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Battle UI/Battlefield")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"all_attacks_finished"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wg1qj"]
 _data = {
@@ -248,12 +265,76 @@ _data = {
 &"play_to_battle": SubResource("Animation_wg1qj")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewgii"]
+atlas = ExtResource("17_ygsj6")
+region = Rect2(64, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dcw75"]
+atlas = ExtResource("17_ygsj6")
+region = Rect2(128, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfaat"]
+atlas = ExtResource("17_ygsj6")
+region = Rect2(192, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rx3ga"]
+atlas = ExtResource("17_ygsj6")
+region = Rect2(0, 0, 64, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w18or"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewgii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dcw75")
+}],
+"loop": true,
+"name": &"attacking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfaat")
+}],
+"loop": true,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rx3ga")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_gnat5"]
+script = ExtResource("7_pjnoh")
+max_number_of_chords = 4
+enemy_name = "Player"
+enemy_description = "It's you!"
+sprite_frames = SubResource("SpriteFrames_w18or")
+custom_minimum_size = Vector2(64, 128)
+max_health = 10.0
+metadata/_custom_type_script = "uid://5xrqvikep3lw"
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_bgwn0"]
 atlas = ExtResource("18_ygsj6")
 region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ew0ln"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_ewgii")
+}],
+"loop": true,
+"name": &"dead",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_bgwn0")
@@ -265,10 +346,13 @@ animations = [{
 
 [sub_resource type="Resource" id="Resource_gb2ia"]
 script = ExtResource("7_pjnoh")
+max_number_of_chords = 3
 enemy_name = "ScaryGuy"
 enemy_description = "A floating red eyeball that can somehow hear music"
 sprite_frames = SubResource("SpriteFrames_ew0ln")
-max_health = 100.0
+custom_minimum_size = Vector2(128, 128)
+cadences_unlocked = Array[int]([0, 1, 0])
+max_health = 3.0
 constitution = 10.0
 damage_multipliers = Dictionary[int, float]({
 0: 2.0
@@ -305,7 +389,7 @@ root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_wg1qj")
 autoplay = &"play_to_battle"
 
-[node name="Battlefield" type="Control" parent="Battle UI" unique_id=598708730 node_paths=PackedStringArray("enemy_selection", "enemy_info", "action_select")]
+[node name="Battlefield" type="Control" parent="Battle UI" unique_id=598708730 node_paths=PackedStringArray("animation_player", "music_player", "enemy_container", "enemy_selection", "enemy_info", "action_select", "player")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -313,9 +397,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gt8e6")
+animation_player = NodePath("../AnimationPlayer")
+music_player = NodePath("../Battle UI/battle_panel/MusicPlayer")
+enemy_container = NodePath("EnemyContainer")
 enemy_selection = NodePath("BattleThings/EnemySelection")
 enemy_info = NodePath("BattleThings/EnemyInfo")
 action_select = NodePath("BattleThings/ActionSelect")
+player = NodePath("PlayerContainer/Player")
 
 [node name="grass" type="TextureRect" parent="Battle UI/Battlefield" unique_id=677268753]
 layout_mode = 1
@@ -327,17 +415,28 @@ grow_vertical = 2
 texture = ExtResource("16_wg1qj")
 stretch_mode = 1
 
-[node name="player" type="TextureRect" parent="Battle UI/Battlefield" unique_id=1282027235]
+[node name="PlayerContainer" type="Control" parent="Battle UI/Battlefield" unique_id=1463134209]
 layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.25
-anchor_bottom = 0.25
-offset_left = 56.0
-offset_top = -64.0
-offset_right = 120.0
-offset_bottom = 64.0
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("17_ygsj6")
+
+[node name="Player" parent="Battle UI/Battlefield/PlayerContainer" unique_id=987071161 instance=ExtResource("4_ncn8f")]
+custom_minimum_size = Vector2(64, 128)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+enemy_data = SubResource("Resource_gnat5")
 
 [node name="EnemyContainer" type="VFlowContainer" parent="Battle UI/Battlefield" unique_id=1894100537]
 layout_mode = 0
@@ -345,8 +444,7 @@ offset_left = 608.0
 offset_top = 5.0
 offset_right = 1147.0
 offset_bottom = 317.0
-theme_override_constants/h_separation = 132
-theme_override_constants/v_separation = 98
+theme_override_constants/v_separation = -12
 alignment = 1
 script = ExtResource("4_rhsos")
 blank_enemy_object = ExtResource("4_ncn8f")
@@ -392,8 +490,14 @@ icon = ExtResource("5_apj5l")
 icon_alignment = 1
 expand_icon = true
 
-[node name="EnemyInfo" type="Control" parent="Battle UI/Battlefield/BattleThings" unique_id=1579539042 node_paths=PackedStringArray("preview_texture", "title", "description", "status_bars", "multipliers_container", "statuses_container")]
-visible = false
+[node name="InfoButton2" type="Button" parent="Battle UI/Battlefield/BattleThings/ActionSelect" unique_id=1432057450]
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("10_pxnj0")
+icon_alignment = 1
+expand_icon = true
+
+[node name="EnemyInfo" type="Control" parent="Battle UI/Battlefield/BattleThings" unique_id=1579539042 node_paths=PackedStringArray("preview_texture", "title", "description", "status_bars", "multipliers_container", "statuses_container", "battlefield")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -407,10 +511,11 @@ title = NodePath("HBoxContainer/Title_And_Icon/Label")
 description = NodePath("HBoxContainer/Title_And_Icon/RichTextLabel")
 status_bars = NodePath("HBoxContainer/StatusBars")
 multipliers_container = NodePath("HBoxContainer/Multipliers")
-statuses_container = NodePath("HBoxContainer/Statuses")
+statuses_container = NodePath("HBoxContainer/VBoxContainer/Statuses")
 status_bar_object = ExtResource("7_ta8pj")
 status_object = ExtResource("9_bgwn0")
 multiplier_label_object = ExtResource("10_ew0ln")
+battlefield = NodePath("../..")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Battle UI/Battlefield/BattleThings/EnemyInfo" unique_id=658905207]
 layout_mode = 1
@@ -433,14 +538,16 @@ text = "ScaryGuy"
 horizontal_alignment = 1
 
 [node name="PanelContainer" type="PanelContainer" parent="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer/Title_And_Icon" unique_id=1256966477]
+custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 0
 
 [node name="TextureRect" type="TextureRect" parent="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer/Title_And_Icon/PanelContainer" unique_id=1018874653]
 layout_mode = 2
 size_flags_vertical = 3
-texture = ExtResource("18_ygsj6")
-expand_mode = 2
+texture = ExtResource("17_ygsj6")
+expand_mode = 4
+stretch_mode = 5
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer/Title_And_Icon" unique_id=1234094154]
 layout_mode = 2
@@ -496,31 +603,43 @@ layout_mode = 2
 [node name="VSeparator" type="VSeparator" parent="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer" unique_id=1832274528]
 layout_mode = 2
 
-[node name="Statuses" type="VFlowContainer" parent="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer" unique_id=1635726162]
+[node name="VBoxContainer" type="VBoxContainer" parent="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer" unique_id=389748751]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Statuses" type="VFlowContainer" parent="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer/VBoxContainer" unique_id=1635726162]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 3
+
+[node name="Status" parent="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer/VBoxContainer/Statuses" unique_id=895210411 instance=ExtResource("9_bgwn0")]
 layout_mode = 2
 
-[node name="Status" parent="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer/Statuses" unique_id=895210411 instance=ExtResource("9_bgwn0")]
-layout_mode = 2
-
-[node name="PanelContainer2" type="PanelContainer" parent="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer/Statuses" unique_id=434482681]
+[node name="PanelContainer2" type="PanelContainer" parent="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer/VBoxContainer/Statuses" unique_id=434482681]
 custom_minimum_size = Vector2(64, 12)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer/Statuses/PanelContainer2" unique_id=36695390]
+[node name="Label" type="Label" parent="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer/VBoxContainer/Statuses/PanelContainer2" unique_id=36695390]
 layout_mode = 2
 text = "Sad"
 horizontal_alignment = 1
 
-[node name="PanelContainer3" type="PanelContainer" parent="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer/Statuses" unique_id=817196766]
+[node name="PanelContainer3" type="PanelContainer" parent="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer/VBoxContainer/Statuses" unique_id=817196766]
 custom_minimum_size = Vector2(64, 12)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer/Statuses/PanelContainer3" unique_id=1633046913]
+[node name="Label" type="Label" parent="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer/VBoxContainer/Statuses/PanelContainer3" unique_id=1633046913]
 layout_mode = 2
 text = "Sad"
 horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer/VBoxContainer" unique_id=1615059643]
+layout_mode = 2
+text = "Back
+"
 
 [node name="EnemySelection" type="HBoxContainer" parent="Battle UI/Battlefield/BattleThings" unique_id=838698223 node_paths=PackedStringArray("battlefield", "enemy_container")]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -536,11 +655,22 @@ battlefield = NodePath("../..")
 enemy_container = NodePath("../../EnemyContainer")
 enemy_selection_button_object = ExtResource("15_4w4vl")
 
-[node name="SelectAnEnemy" type="Label" parent="Battle UI/Battlefield/BattleThings/EnemySelection" unique_id=136655240]
+[node name="VBoxContainer" type="VBoxContainer" parent="Battle UI/Battlefield/BattleThings/EnemySelection" unique_id=1115613323]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="SelectAnEnemy" type="Label" parent="Battle UI/Battlefield/BattleThings/EnemySelection/VBoxContainer" unique_id=136655240]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
 text = "Select an enemy:"
 label_settings = SubResource("LabelSettings_gb2ia")
+
+[node name="PlayerInfo" type="Button" parent="Battle UI/Battlefield/BattleThings/EnemySelection/VBoxContainer" unique_id=1043811597]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 48
+text = "Player Info"
 
 [node name="EnemySelectionContainer" type="VFlowContainer" parent="Battle UI/Battlefield/BattleThings/EnemySelection" unique_id=532464099]
 layout_mode = 2
@@ -571,7 +701,7 @@ theme = ExtResource("1_pwo3x")
 theme_type_variation = &"PanelFrame"
 script = ExtResource("2_46jaf")
 
-[node name="MusicPlayer" type="PanelContainer" parent="Battle UI/Battle UI/battle_panel" unique_id=2120003404]
+[node name="MusicPlayer" type="Panel" parent="Battle UI/Battle UI/battle_panel" unique_id=1578186226 node_paths=PackedStringArray("animation_player", "battlefield")]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -579,18 +709,31 @@ anchor_bottom = 0.5
 offset_top = 51.0
 offset_bottom = -38.0
 grow_horizontal = 2
+theme_type_variation = &"PanelFrame"
 script = ExtResource("4_utlya")
 sample = ExtResource("5_4x1pu")
 chord_display_object = ExtResource("3_oqto3")
+animation_player = NodePath("../../../AnimationPlayer")
+battlefield = NodePath("../../../Battlefield")
 
 [node name="AudioStreamPlayerContainer" type="Node" parent="Battle UI/Battle UI/battle_panel/MusicPlayer" unique_id=1784877083]
 
 [node name="Timer" type="Timer" parent="Battle UI/Battle UI/battle_panel/MusicPlayer" unique_id=1510251750]
 wait_time = 0.125
+one_shot = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Battle UI/Battle UI/battle_panel/MusicPlayer" unique_id=133368187]
 modulate = Color(1, 1, 1, 0.8235294)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 62.0
+offset_right = -3.0
+offset_bottom = -63.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 0
 
@@ -610,8 +753,25 @@ layout_mode = 2
 [node name="StaffLine5" parent="Battle UI/Battle UI/battle_panel/MusicPlayer/VBoxContainer" unique_id=627366609 instance=ExtResource("2_vnfo7")]
 layout_mode = 2
 
+[node name="EnemiesAttack" type="TextureRect" parent="Battle UI/Battle UI/battle_panel/MusicPlayer" unique_id=519660119]
+visible = false
+layout_mode = 0
+offset_left = 1.0
+offset_top = -109.0
+offset_right = 120.0
+offset_bottom = -51.0
+texture = ExtResource("19_ethid")
+expand_mode = 2
+stretch_mode = 4
+
 [node name="ChordsContainerContainer" type="Control" parent="Battle UI/Battle UI/battle_panel/MusicPlayer" unique_id=1516767513]
-layout_mode = 2
+layout_mode = 1
+anchor_right = 0.99700004
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 0.45593262
+offset_bottom = -3.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Battle UI/Battle UI/battle_panel/MusicPlayer/ChordsContainerContainer" unique_id=595777829]
 layout_mode = 0
@@ -622,7 +782,14 @@ theme_override_constants/separation = 128
 
 [node name="CadenceLabel" type="Label" parent="Battle UI/Battle UI/battle_panel/MusicPlayer" unique_id=1209067065]
 modulate = Color(0, 0, 0, 0)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 0.45593262
+offset_bottom = 26.0
+grow_horizontal = 2
 size_flags_vertical = 0
 text = "No Cadence"
 label_settings = SubResource("LabelSettings_yw54o")
@@ -675,6 +842,21 @@ offset_bottom = 30.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "ATTACK!"
+
+[node name="Test" type="Button" parent="Battle UI/Battle UI/battle_panel/Bar" unique_id=575446532]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -166.0
+offset_top = -30.5
+offset_right = -79.0
+offset_bottom = 30.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Test"
 
 [node name="Creator" type="Panel" parent="Battle UI/Battle UI/battle_panel" unique_id=1871746481 node_paths=PackedStringArray("chord_display", "chord_player", "chord_label", "added_number_buttons")]
 layout_mode = 1
@@ -915,10 +1097,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -203.0
-offset_top = -45.0
-offset_right = -122.0
-offset_bottom = 4.0
+offset_left = -204.0
+offset_top = 10.0
+offset_right = -123.0
+offset_bottom = 59.0
 grow_horizontal = 0
 grow_vertical = 2
 text = "Faster"
@@ -931,9 +1113,9 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -204.0
-offset_top = 10.0
+offset_top = -43.0
 offset_right = -122.0
-offset_bottom = 59.0
+offset_bottom = 6.0
 grow_horizontal = 0
 grow_vertical = 2
 text = "Slower"
@@ -1230,10 +1412,15 @@ text = "Pin"
 
 [connection signal="pressed" from="Battle UI/Battlefield/BattleThings/ActionSelect/AttackButton" to="Battle UI/Battlefield" method="_on_attack_button_pressed"]
 [connection signal="pressed" from="Battle UI/Battlefield/BattleThings/ActionSelect/InfoButton" to="Battle UI/Battlefield" method="_on_info_button_pressed"]
+[connection signal="pressed" from="Battle UI/Battlefield/BattleThings/ActionSelect/InfoButton2" to="Battle UI/Battlefield" method="open_select_enemy_menu"]
+[connection signal="pressed" from="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer/VBoxContainer/BackButton" to="Battle UI/Battlefield" method="open_action_menu"]
+[connection signal="pressed" from="Battle UI/Battlefield/BattleThings/EnemyInfo/HBoxContainer/VBoxContainer/BackButton" to="Battle UI/Battlefield/BattleThings/EnemyInfo" method="back_button"]
+[connection signal="pressed" from="Battle UI/Battlefield/BattleThings/EnemySelection/VBoxContainer/PlayerInfo" to="Battle UI/Battlefield" method="_on_player_info_pressed"]
 [connection signal="timeout" from="Battle UI/Battle UI/battle_panel/MusicPlayer/Timer" to="Battle UI/Battle UI/battle_panel/MusicPlayer" method="_on_timer_timeout"]
 [connection signal="pressed" from="Battle UI/Battle UI/battle_panel/Bar/delete last" to="Battle UI/Battle UI/battle_panel/MusicPlayer" method="delete_last_chord"]
 [connection signal="pressed" from="Battle UI/Battle UI/battle_panel/Bar/clear" to="Battle UI/Battle UI/battle_panel/MusicPlayer" method="clear"]
-[connection signal="pressed" from="Battle UI/Battle UI/battle_panel/Bar/Attack" to="Battle UI/Battle UI/battle_panel/MusicPlayer" method="play"]
+[connection signal="pressed" from="Battle UI/Battle UI/battle_panel/Bar/Attack" to="Battle UI/Battle UI/battle_panel/MusicPlayer" method="play" binds= [false]]
+[connection signal="pressed" from="Battle UI/Battle UI/battle_panel/Bar/Test" to="Battle UI/Battle UI/battle_panel/MusicPlayer" method="play" binds= [true]]
 [connection signal="tab_changed" from="Battle UI/Battle UI/battle_panel/Creator/TabBar" to="Battle UI/Battle UI/battle_panel/Creator" method="_on_tab_bar_tab_changed"]
 [connection signal="pressed" from="Battle UI/Battle UI/battle_panel/Creator/FasterButton" to="Battle UI/Battle UI/battle_panel/Creator" method="_on_faster_button_pressed"]
 [connection signal="pressed" from="Battle UI/Battle UI/battle_panel/Creator/SlowerButton" to="Battle UI/Battle UI/battle_panel/Creator" method="_on_slower_button_pressed"]

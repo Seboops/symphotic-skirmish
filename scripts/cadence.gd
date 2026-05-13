@@ -4,6 +4,9 @@ class_name Cadence
 @export var chords : Array[ChordData]
 @export_multiline var description : String
 
+#when adding one of these make sure to change inflict_damage in Enemy
+#and also add logic into the music_player script.
+
 enum DAMAGE_CONDITIONS {
 	NORMAL ## Applied when cast inside the song
 	,FINALITY ## Applied when cast at the end of the song

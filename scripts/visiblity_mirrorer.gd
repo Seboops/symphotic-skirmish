@@ -8,5 +8,5 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	visible = objects_to_mirror.all(func (x : CanvasItem): return x.is_visible_in_tree())   
